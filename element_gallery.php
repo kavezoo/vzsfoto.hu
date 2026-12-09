@@ -48,7 +48,7 @@
        </figure>
       </div>
 	  
-      <div class="col-md-4 d-none d-lg-block animate-box" data-animate-effect="fadeInUp">
+      <div class="col-md-4 d-none d-md-block animate-box" data-animate-effect="fadeInUp">
        <figure>
         <a class="d-block mb-4" data-caption="Hegycsúcs ködös reggel" data-fancybox="images" href="images/gallery/08.jpg">
          <img alt="" class="img-fluid" src="images/gallery/08.jpg"/>
@@ -106,7 +106,7 @@
           </figure>
          </div>
 		 
-         <div class="col-md-4 d-none d-lg-block animate-box" data-animate-effect="fadeInUp">
+         <div class="col-md-4 d-none d-md-block animate-box" data-animate-effect="fadeInUp">
           <figure>
            <a class="d-block mb-4" data-caption="Pillanat a természetben" data-fancybox="images" href="images/gallery/14.jpg">
             <img alt="" class="img-fluid" src="images/gallery/14.jpg"/>
@@ -116,13 +116,7 @@
 		 
         </div>
        </div>
-       <div class="z-gal-more-box txt-center animate-box" data-animate-effect="fadeInUp">
-        <a class="z-gal-more-a flex" href="index.html">
-         <span class="plus flex-center">
-         </span>
-        </a>
-       </div>
-	   
+
       </div>
      </div>
     </div>
