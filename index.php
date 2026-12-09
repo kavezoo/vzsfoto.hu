@@ -20,7 +20,7 @@
   <link href="css/font-awesome.css" rel="stylesheet"/>
   <link href="css/swiper.css" rel="stylesheet"/>
   <link href="css/jquery.fancybox.min.css" rel="stylesheet"/>
-  <link href="css/vzs-main.css" rel="stylesheet"/>
+  <link href="css/main.css" rel="stylesheet"/>
  </head>
  <body>
   <!-- Page Preloader -->
