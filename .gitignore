@@ -23,3 +23,14 @@
 /app/Config/core.php
 /app/Config/database.php
 /vendors/*
+
+/images/blog/*
+!/images/blog/empty
+/images/gallery/*
+!/images/gallery/empty
+/images/price/*
+!/images/price/empty
+/images/services/*
+!/images/services/empty
+/images/team/*
+!/images/team/empty
