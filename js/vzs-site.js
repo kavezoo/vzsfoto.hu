@@ -222,7 +222,7 @@
         topOffset: -70
     });
 
-    $(".navbar-nav .dropdown-item a").on("click", function () {
+    $(".navbar-nav .dropdown-item, .navbar-nav .z-lang-switch-item").on("click", function () {
         $(".navbar-collapse").removeClass("show");
     });
 
