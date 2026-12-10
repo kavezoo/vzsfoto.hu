@@ -55,16 +55,17 @@
    <?php include_once('element_nav.php') ?>
 
    
-   <?php include_once('element_home.php') ?>
-   <?php include_once('element_gallery.php') ?>
+   <?php //include_once('element_home.php') ?>
+   <?php //include_once('element_gallery.php') ?>
 
-   <?php //include_once('element_about.php') ?>
+   <?php //include_once('about.php') ?>
    
-   <?php //include_once('blog.php') ?>
+   <?php //include_once('gallery.php') ?>
+   <?php //include_once('gallery_photos.php') ?>
    
-   <?php //include_once('post.php') ?>
    
-   <?php //include_once('photos.php') ?>
+   <?php include_once('view.php') ?>
+   
       
    <?php include_once('element_footer.php') ?>
 

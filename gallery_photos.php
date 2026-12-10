@@ -3,9 +3,8 @@
     <div class="container">
      <div class="row mb-4">
       <div class="section-head text-center col-md-12 animate-box" data-animate-effect="fadeInUp">
-       <h4>
-        Képgaléria
-       </h4>
+       <h4>Velence</h4>
+       <h3>Olaszország</h3>
       </div>
       <div class="col-md-4 animate-box" data-animate-effect="fadeInUp">
        <figure>

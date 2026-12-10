@@ -1,118 +1,252 @@
-   <!-- Galéria -->
-   <div class="z-band pt-130">
+   <!-- Hírek -->
+   <section class="blog pt-130">
     <div class="container">
-     <div class="row mb-4">
-      <div class="section-head text-center col-md-12 animate-box" data-animate-effect="fadeInUp">
+     <div class="row">
+      <div class="section-head col-md-12 text-center animate-box" data-animate-effect="fadeInUp">
        <h4>
-        Képgaléria
+        Friss hírek
        </h4>
       </div>
-      <div class="col-md-4 animate-box" data-animate-effect="fadeInUp">
-       <figure>
-        <a class="d-block mb-4" data-caption="Pillanat a természetben" data-fancybox="images" href="images/gallery/01.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/01.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Reggeli fény a mezőn" data-fancybox="images" href="images/gallery/02.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/02.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Csendes utca délután" data-fancybox="images" href="images/gallery/11.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/11.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Őszi lombok árnyékában" data-fancybox="images" href="images/gallery/03.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/03.jpg"/>
-        </a>
-       </figure>
-      </div>
-      <div class="col-md-4 animate-box" data-animate-effect="fadeInUp">
-       <figure>
-        <a class="d-block mb-4" data-caption="Víztükröződés naplementén" data-fancybox="images" href="images/gallery/18.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/18.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Portré természetes fényben" data-fancybox="images" href="images/gallery/17.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/17.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Gyermekjáték a kertben" data-fancybox="images" href="images/gallery/16.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/16.jpg"/>
-        </a>
-       </figure>
-      </div>
-      <div class="col-md-4 d-none d-md-block animate-box" data-animate-effect="fadeInUp">
-       <figure>
-        <a class="d-block mb-4" data-caption="Hegycsúcs ködös reggel" data-fancybox="images" href="images/gallery/08.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/08.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Városi siluett alkonyatkor" data-fancybox="images" href="images/gallery/09.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/09.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Télies tájkép a dombról" data-fancybox="images" href="images/gallery/07.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/07.jpg"/>
-        </a>
-       </figure>
-       <figure>
-        <a class="d-block mb-4" data-caption="Tavaszi virág makró közelről" data-fancybox="images" href="images/gallery/19.jpg">
-         <img alt="" class="img-fluid" src="images/gallery/19.jpg"/>
-        </a>
-       </figure>
-      </div>
-     </div>
-     <div class="row mb-4 align-items-stretch mt-60">
-      <div class="col-12">
-       <div class="z-gal-expand">
-        <div class="row align-items-stretch z-gal-tiles" id="z-gal-main">
-         <div class="col-md-4 animate-box" data-animate-effect="fadeInUp">
-          <figure>
-           <a class="d-block mb-4" data-caption="Esti séta a part mentén" data-fancybox="images" href="images/gallery/12.jpg">
-            <img alt="" class="img-fluid" src="images/gallery/12.jpg"/>
-           </a>
-          </figure>
-          <figure>
-           <a class="d-block mb-4" data-caption="Fényjáték az ablakon át" data-fancybox="images" href="images/gallery/05.jpg">
-            <img alt="" class="img-fluid" src="images/gallery/05.jpg"/>
-           </a>
-          </figure>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/1.jpg"/>
+          </a>
          </div>
-         <div class="col-md-4 animate-box" data-animate-effect="fadeInUp">
-          <figure>
-           <a class="d-block mb-4" data-caption="Régi híd a patak felett" data-fancybox="images" href="images/gallery/13.jpg">
-            <img alt="" class="img-fluid" src="images/gallery/13.jpg"/>
-           </a>
-          </figure>
-          <figure>
-           <a class="d-block mb-4" data-caption="Reggeli fény a mezőn" data-fancybox="images" href="images/gallery/06.jpg">
-            <img alt="" class="img-fluid" src="images/gallery/06.jpg"/>
-           </a>
-          </figure>
-         </div>
-         <div class="col-md-4 d-none d-md-block animate-box" data-animate-effect="fadeInUp">
-          <figure>
-           <a class="d-block mb-4" data-caption="Pillanat a természetben" data-fancybox="images" href="images/gallery/14.jpg">
-            <img alt="" class="img-fluid" src="images/gallery/14.jpg"/>
-           </a>
-          </figure>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Esküvői pillanatok a kertben
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Esküvő / 2026. dec. 28.
+          </a>
          </div>
         </div>
        </div>
-       <div class="z-gal-more-box txt-center animate-box" data-animate-effect="fadeInUp">
-        <a class="z-gal-more-a flex" href="index.html">
-         <span class="plus flex-center">
-         </span>
-        </a>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/2.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Gyűrűcsere a napfényben
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Esküvő / 2026. dec. 26.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/3.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="blog.html">
+           Családi portré az őszi erdőben
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Család / 2026. dec. 25.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/4.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Filmszerű hangulat esti fényben
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Film / 2026. dec. 24.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/5.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Gyermekszületésnapi sorozat kész
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Család / 2026. dec. 23.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/6.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="blog.html">
+           Stúdióportré természetes megvilágítással
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Portré / 2026. dec. 22.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/7.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Esküvői tánc az első gyertyafénynél
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Esküvő / 2026. dec. 20.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/9.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="post.html">
+           Utazós napló a hegyvidékről
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Utazás / 2026. dec. 19.
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4 mb-40 animate-box" data-animate-effect="fadeInUp">
+       <div class="item">
+        <div class="post-img">
+         <div class="img">
+          <a href="post.html">
+           <img alt="" src="images/blog/8.jpg"/>
+          </a>
+         </div>
+        </div>
+        <div class="cont">
+         <h6>
+          <a href="blog.html">
+           Három generáció egy képen
+          </a>
+         </h6>
+         <div class="info">
+          <a href="post.html">
+           Család / 2026. dec. 18.
+          </a>
+         </div>
+        </div>
        </div>
       </div>
      </div>
+     <div class="row">
+      <div class="col-md-12 mt-40 mb-60 text-center animate-box" data-animate-effect="fadeInUp">
+       <ul class="z-blog-pager align-center">
+        <li>
+         <a href="blog.html">
+          <i class="fa fa-angle-left">
+          </i>
+         </a>
+        </li>
+        <li>
+         <a href="blog.html">
+          1
+         </a>
+        </li>
+        <li>
+         <a class="active" href="blog.html">
+          2
+         </a>
+        </li>
+        <li>
+         <a href="blog.html">
+          3
+         </a>
+        </li>
+        <li>
+         <a href="blog.html">
+          <i class="fa fa-angle-right">
+          </i>
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
     </div>
-   </div>
+   </section>

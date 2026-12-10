@@ -1,59 +1,149 @@
-<!DOCTYPE html>
-<html lang="hu">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   VZSFoto – Rólunk
-  </title>
-  <meta content="VZSFoto fotós bemutatkozása, elérhetőségek és csapat." name="description"/>
-  <meta content="fotózás, portfólió, fotós, esküvő, vzsfoto" name="keywords"/>
-  <meta content="VZSFoto" name="author"/>
-  <meta content="index, follow" name="robots"/>
-  <link href="images/favicon.png" rel="icon" type="image/png"/>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="fonts/css2" rel="stylesheet"/>
-  <link href="css/bootstrap.min.css" rel="stylesheet"/>
-  <link href="css/animate.css" rel="stylesheet"/>
-  <link href="css/font-awesome.css" rel="stylesheet"/>
-  <link href="css/swiper.css" rel="stylesheet"/>
-  <link href="css/jquery.fancybox.min.css" rel="stylesheet"/>
-  <link href="css/vzs-main.css" rel="stylesheet"/>
- </head>
- <body>
-  <div class="z-boot-screen" id="z-boot">
-   <div class="z-boot-core">
-    <img alt="VZSFoto" class="logo" src="images/logo.png"/>
-   </div>
-  </div>
-  <div class="progress-wrap cursor-pointer">
-   <svg class="progress-circle svg-content" height="100%" viewbox="-1 -1 102 102" width="100%">
-    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98">
-    </path>
-   </svg>
-  </div>
-  <div id="z-app">
-   <div class="z-frame-lines">
-    <div class="z-frame-lines-in">
-     <div class="z-frame-lines-bar">
+   <!-- Bemutatkozás -->
+   <section class="about pt-130">
+    <div class="container">
+     <div class="row">
+      <div class="col-md-4 image animate-box" data-animate-effect="fadeInUp">
+       <div class="img">
+        <img alt="" src="images/about.jpg"/>
+       </div>
+      </div>
+      <div class="col-md-8 image animate-box" data-animate-effect="fadeInUp">
+       <div class="row">
+        <div class="col-md-12">
+         <h3>
+          Köszönt a
+          <span>
+           VZSFoto
+          </span>
+         </h3>
+         <p>
+          A VZSFoto portfólión a mindennapok apró csodáit és az ünnepi pillanatokat gyűjtöm össze. Esküvőkről, családi eseményekről és utcai jelenetekről készülnek a képek, természetes fénnyel, visszafogott kompozícióval. Minden felvételnél arra törekszem, hogy a hangulat és a történet együtt maradjon érvényben.
+         </p>
+         <p>
+          Ha szeretnél együtt dolgozni, írj bátran e-mailt vagy keress közösségi oldalon. A megrendelés előtt személyesen egyeztetünk a helyszínről, az időpontról és arról, milyen képeket szeretnél kapni. A kész anyagot online galériában adjuk át, nyomtatott változat igény szerint.
+         </p>
+         <img alt="" class="z-about-sign" src="images/sign.png"/>
+         <p>
+          <b>
+           Telefon :
+          </b>
+          +36 30 555 1234
+          <br/>
+          <b>
+           E-mail :
+          </b>
+          info@vzsfoto.hu
+          <br/>
+          <b>
+           Instagram :
+          </b>
+           @vzsfoto
+          <br/>
+          <b>
+           Facebook :
+          </b>
+           vzsfoto.hu
+         </p>
+        </div>
+       </div>
+       <div class="row mt-60">
+        <div class="col-md-12">
+         <h3>
+          A
+          <span>
+           csapat
+          </span>
+         </h3>
+         <br/>
+        </div>
+        <div class="col-md-6">
+         <div class="team-holder">
+          <div class="team-image-holder">
+           <a href="team-details.html">
+            <img alt="" class="img-fluid" src="images/team/01.jpg"/>
+            <div class="team-side-info">
+             <h4 class="team-name">
+              Havasi Péter
+             </h4>
+             <h6 class="team-position">
+              Esküvői fotós
+             </h6>
+            </div>
+           </a>
+          </div>
+         </div>
+         <ul class="team-info-social text-center">
+          <li>
+           <a href="#">
+            <i class="fa fa-instagram">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-facebook">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-twitter">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-behance">
+            </i>
+           </a>
+          </li>
+         </ul>
+        </div>
+        <div class="col-md-6">
+         <div class="team-holder">
+          <div class="team-image-holder">
+           <a href="team-details.html">
+            <img alt="" class="img-fluid" src="images/team/02.jpg"/>
+            <div class="team-side-info">
+             <h4 class="team-name">
+              Fehér Emma
+             </h4>
+             <h6 class="team-position">
+              Portré- és stúdiófotós
+             </h6>
+            </div>
+           </a>
+          </div>
+         </div>
+         <ul class="team-info-social text-center">
+          <li>
+           <a href="#">
+            <i class="fa fa-instagram">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-facebook">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-twitter">
+            </i>
+           </a>
+          </li>
+          <li>
+           <a href="#">
+            <i class="fa fa-behance">
+            </i>
+           </a>
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
      </div>
     </div>
-   </div>
-   <?php
-   $navSection = 'rolunk';
-   include_once('element_nav.php');
-   include_once('element_about.php');
-   include_once('element_footer.php');
-   ?>
-  </div>
-  <script src="js/plugins/jquery-3.6.3.min.js"></script>
-  <script src="js/plugins/bootstrap.min.js"></script>
-  <script src="js/plugins/scrollIt.min.js"></script>
-  <script src="js/plugins/modernizr-2.6.2.min.js"></script>
-  <script src="js/plugins/jquery.waypoints.min.js"></script>
-  <script src="js/plugins/swiper.min.js"></script>
-  <script src="js/plugins/jquery.fancybox.min.js"></script>
-  <script src="js/vzs-site.js"></script>
- </body>
-</html>
+   </section>
