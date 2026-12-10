@@ -11,19 +11,19 @@
        <div class="item">
         <div class="post-img">
          <div class="img">
-          <a href="post.html">
+          <a href="/view_photo.php">
            <img alt="" src="images/blog/1.jpg"/>
           </a>
          </div>
         </div>
         <div class="cont">
          <h6>
-          <a href="post.html">
+          <a href="/view_photo.php">
            Esküvői pillanatok a kertben
           </a>
          </h6>
          <div class="info">
-          <a href="post.html">
+          <a href="/view_photo.php">
            Esküvő / 2026. dec. 28.
           </a>
          </div>
@@ -34,19 +34,19 @@
        <div class="item">
         <div class="post-img">
          <div class="img">
-          <a href="post.html">
+          <a href="/view_photo.php">
            <img alt="" src="images/blog/2.jpg"/>
           </a>
          </div>
         </div>
         <div class="cont">
          <h6>
-          <a href="post.html">
+          <a href="/view_photo.php">
            Gyűrűcsere a napfényben
           </a>
          </h6>
          <div class="info">
-          <a href="post.html">
+          <a href="/view_photo.php">
            Esküvő / 2026. dec. 26.
           </a>
          </div>
@@ -57,7 +57,7 @@
        <div class="item">
         <div class="post-img">
          <div class="img">
-          <a href="post.html">
+          <a href="/view_photo.php">
            <img alt="" src="images/blog/3.jpg"/>
           </a>
          </div>

@@ -1,0 +1,588 @@
+/* vzsfoto.hu – képnéző (view_photo) */
+
+:root {
+    --vp-bg: #191919;
+    --vp-stage-bg: #222;
+    --vp-meta-bg: #1a1a1a;
+    --vp-text: #999;
+    --vp-text-bright: #ddd;
+    --vp-muted: #777;
+    --vp-accent: #9c5451;
+    --vp-border: #5a5a5a;
+    --vp-border-width: 2px;
+    --vp-meta-width: 340px;
+    --vp-meta-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --vp-close-top: 0.35rem;
+    --vp-close-size: 3rem;
+    --vp-meta-pad-top: 1rem;
+    /* kicker sor + margó (a név sor ugyanitt kezdődik nyitva is) */
+    --vp-meta-toggle-row-top: calc(var(--vp-meta-pad-top) + 1.75rem + 0.2rem);
+    --vp-toggle-fg: #7a7a7a;
+    --vp-toggle-border: rgba(255, 255, 255, 0.14);
+    --vp-toggle-border-hover: rgba(255, 255, 255, 0.24);
+}
+
+.vp-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    background: var(--vp-stage-bg);
+    color: var(--vp-text-bright);
+    height: 100%;
+    height: 100dvh;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.75em;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.vp-viewer button,
+.vp-viewer a {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+}
+
+body.vp-viewer-open {
+    overflow: hidden;
+}
+
+.vp-viewer-close {
+    position: absolute;
+    top: var(--vp-close-top);
+    right: 0.45rem;
+    z-index: 12;
+    width: var(--vp-close-size);
+    height: var(--vp-close-size);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 2.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.vp-viewer-close:hover,
+.vp-viewer-close:focus {
+    color: var(--vp-accent);
+}
+
+.vp-viewer.is-meta-collapsed .vp-viewer-close {
+    right: 0.65rem;
+}
+
+.vp-viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.8rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.4);
+    color: #737373;
+    font-size: inherit;
+    line-height: 0;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.15s ease;
+}
+
+.vp-viewer-nav .fa {
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: block;
+    color: inherit;
+}
+
+.vp-viewer-nav .fa::before {
+    display: block;
+    line-height: 1;
+}
+
+.vp-viewer-nav:hover {
+    background: rgba(156, 84, 81, 0.55);
+    color: #b8b8b8;
+}
+
+.vp-viewer-prev {
+    left: 0.65rem;
+}
+
+.vp-viewer-next {
+    right: 0.65rem;
+}
+
+.vp-viewer.is-meta-collapsed .vp-viewer-next {
+    right: 0.65rem;
+}
+
+.vp-viewer-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    position: relative;
+    padding: 3.4rem 4.75rem;
+    touch-action: none;
+    overflow: hidden;
+}
+
+/* Közös képkeret – sima fotó és panoráma (azonos méret, szegély, árnyék) */
+.vp-viewer-canvas {
+    position: absolute;
+    inset: 3.4rem 4.75rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a1a1a;
+    border: var(--vp-border-width) solid var(--vp-border);
+    box-shadow:
+        0 18px 70px rgba(0, 0, 0, 0.45),
+        0 6px 24px rgba(0, 0, 0, 0.28),
+        inset 0 0 48px rgba(0, 0, 0, 0.32);
+}
+
+.vp-viewer-frame {
+    cursor: pointer;
+    touch-action: none;
+}
+
+.vp-viewer-media {
+    position: relative;
+    display: inline-grid;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    line-height: 0;
+    box-sizing: content-box;
+    cursor: pointer;
+}
+
+.vp-viewer-photo {
+    grid-area: 1 / 1;
+    display: block;
+    max-width: 100%;
+    max-height: inherit;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+.vp-viewer-shield {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+}
+
+.vp-viewer-shield:not([src]),
+.vp-viewer-shield[src=""] {
+    display: none;
+}
+
+/* Panoráma – .vp-viewer-canvas tartalmazza a keretet és árnyékot */
+.vp-pano-viewport {
+    cursor: pointer;
+    touch-action: none;
+}
+
+.vp-pano-viewport.is-explore {
+    cursor: grab;
+}
+
+.vp-pano-viewport.is-explore.is-dragging {
+    cursor: grabbing;
+}
+
+.vp-pano-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    line-height: 0;
+}
+
+.vp-pano-image,
+.vp-pano-shield {
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+.vp-pano-shield {
+    position: absolute;
+    inset: 0;
+    object-fit: fill;
+}
+
+.vp-pano-shield:not([src]),
+.vp-pano-shield[src=""] {
+    display: none;
+}
+
+.vp-pano-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    margin: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vp-muted);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.vp-pano-hint.is-overview {
+    color: var(--vp-accent);
+}
+
+/* Meta panel */
+.vp-viewer-meta-wrap {
+    flex: 0 0 auto;
+    position: relative;
+    max-height: 42vh;
+    overflow: hidden;
+    background: var(--vp-meta-bg);
+    transition: max-height 0.45s var(--vp-meta-ease), flex-basis 0.45s var(--vp-meta-ease);
+}
+
+.vp-viewer-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.35rem;
+    margin: 0 -0.15rem 0.45rem 0;
+}
+
+.vp-viewer-meta-toggle {
+    flex: 0 0 auto;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--vp-toggle-border);
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--vp-toggle-fg);
+    font-size: inherit;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.vp-viewer-meta-toggle .fa {
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: block;
+    pointer-events: none;
+}
+
+.vp-viewer-meta-toggle .fa::before {
+    display: block;
+    line-height: 1;
+}
+
+.vp-viewer-meta-toggle:hover,
+.vp-viewer-meta-toggle:focus {
+    color: var(--vp-accent);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--vp-toggle-border-hover);
+}
+
+.vp-viewer-meta {
+    overflow-y: auto;
+    padding: 1rem 0.85rem 1.25rem 1.25rem;
+    touch-action: pan-y;
+    max-height: 42vh;
+}
+
+.vp-viewer-kicker {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vp-muted);
+}
+
+.vp-viewer-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.25em;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--vp-accent);
+}
+
+.vp-viewer-desc {
+    margin: 0 0 0.85rem;
+    color: var(--vp-text);
+    font-size: 0.95rem;
+}
+
+.vp-viewer-facts {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0 0 0.9rem;
+    font-size: 0.92rem;
+}
+
+.vp-viewer-facts dt {
+    margin: 0;
+    color: var(--vp-muted);
+    font-weight: 300;
+}
+
+.vp-viewer-facts dd {
+    margin: 0;
+    color: var(--vp-text-bright);
+}
+
+.vp-exif-datetime {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.85rem;
+}
+
+.vp-viewer-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.vp-viewer-tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid rgba(156, 84, 81, 0.45);
+    font-size: 0.8rem;
+    color: var(--vp-text-bright);
+}
+
+.vp-viewer-share {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #333;
+}
+
+.vp-viewer-share-facebook {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem 0.2rem 0.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: #2f3f6a;
+    color: #eef2ff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.vp-viewer-share-facebook-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: #1877f2;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.vp-viewer-share-facebook:hover,
+.vp-viewer-share-facebook:focus {
+    background: #3a4f82;
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.vp-viewer-share-facebook[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+@media (min-width: 992px) {
+    :root {
+        --vp-meta-pad-top: 4.2rem;
+    }
+
+    .vp-viewer {
+        flex-direction: row;
+    }
+
+    .vp-viewer-stage {
+        flex: 1 1 0;
+        padding: 3.2rem 5.5rem;
+        transition: padding 0.45s var(--vp-meta-ease);
+    }
+
+    .vp-viewer-canvas {
+        inset: 3.2rem 5.5rem;
+    }
+
+    .vp-viewer-nav {
+        width: 2.8rem;
+        height: 3rem;
+        font-size: 1.85rem;
+    }
+
+    .vp-viewer-prev {
+        left: 1rem;
+    }
+
+    .vp-viewer-next {
+        right: 1rem;
+    }
+
+    .vp-viewer-meta-wrap {
+        position: relative;
+        flex: 0 0 var(--vp-meta-width);
+        max-width: var(--vp-meta-width);
+        max-height: none;
+        height: 100%;
+        transition: flex-basis 0.45s var(--vp-meta-ease), max-width 0.45s var(--vp-meta-ease);
+    }
+
+    .vp-viewer-meta {
+        max-height: none;
+        height: 100%;
+        padding: 4.2rem 1rem 1.5rem 1.5rem;
+    }
+
+    .vp-viewer-title-row {
+        padding-right: 2.85rem;
+    }
+
+    .vp-viewer-meta-toggle {
+        position: absolute;
+        top: var(--vp-meta-toggle-row-top);
+        right: 1rem;
+        bottom: auto;
+        left: auto;
+        z-index: 6;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta-wrap {
+        flex-basis: 0;
+        max-width: 0;
+        overflow: visible;
+        background: transparent;
+        pointer-events: none;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta-toggle {
+        position: fixed;
+        top: var(--vp-meta-toggle-row-top);
+        right: 0.4rem;
+        z-index: 14;
+        pointer-events: auto;
+        background: var(--vp-meta-bg);
+        border-color: var(--vp-toggle-border);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .vp-pano-hint {
+        bottom: 0.85rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .vp-viewer-meta-wrap {
+        transition:
+            max-height 0.45s var(--vp-meta-ease),
+            opacity 0.4s ease,
+            transform 0.45s var(--vp-meta-ease);
+        transform: translateY(0);
+    }
+
+    .vp-viewer-meta-toggle {
+        position: fixed;
+        top: auto;
+        left: auto;
+        bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        right: calc(0.85rem + env(safe-area-inset-right, 0px));
+        z-index: 14;
+        background: var(--vp-meta-bg);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .vp-viewer-title-row {
+        margin-right: 0;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta-wrap {
+        max-height: 0;
+        opacity: 0;
+        transform: translateY(100%);
+        overflow: hidden;
+        pointer-events: none;
+        background: transparent;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .vp-viewer.is-meta-collapsed .vp-viewer-meta-toggle {
+        top: auto;
+        pointer-events: auto;
+    }
+
+    .vp-viewer-title-row {
+        padding-right: 0;
+    }
+}

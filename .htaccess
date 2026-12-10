@@ -1,0 +1,7 @@
+# Prototípus: CakePHP-szerű kép URL (/hu/foto/{uuid}) → view_photo.php
+# Éles CakePHP-nél ezt a routes.php váltja fel; a .htaccess törölhető.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(hu|en|de)/foto/([0-9a-fA-F-]{36})/?$ view_photo.php?lang=$1&uuid=$2 [L,QSA]
+</IfModule>

@@ -60,11 +60,11 @@
 
    <?php //include_once('about.php') ?>
    
-   <?php //include_once('gallery.php') ?>
+   <?php include_once('gallery.php') ?>
    <?php //include_once('gallery_photos.php') ?>
    
    
-   <?php include_once('view.php') ?>
+   <?php //include_once('view_photo.php') ?>
    
       
    <?php include_once('element_footer.php') ?>
